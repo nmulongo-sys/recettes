@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aide-mémoire · Repas épicé du soir</title>
+<style>
+  :root{
+    --terre:#c65a2e;
+    --terre-fonce:#9c3f1c;
+    --safran:#e0a325;
+    --olive:#6b7a3a;
+    --creme:#fbf4e8;
+    --creme2:#f3e7d0;
+    --encre:#3a2c22;
+    --gris:#8a7a68;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:var(--creme);
+    color:var(--encre);
+    line-height:1.5;
+    padding:16px;
+    max-width:520px;
+    margin:0 auto;
+    -webkit-font-smoothing:antialiased;
+  }
+  header{
+    text-align:center;
+    padding:18px 14px 22px;
+    background:linear-gradient(135deg,var(--terre),var(--terre-fonce));
+    color:var(--creme);
+    border-radius:18px;
+    margin-bottom:18px;
+    box-shadow:0 4px 14px rgba(156,63,28,.25);
+  }
+  header .emoji{font-size:34px;display:block;margin-bottom:4px;}
+  header h1{font-size:20px;font-weight:700;letter-spacing:.2px;}
+  header p{font-size:13px;opacity:.9;margin-top:5px;}
+  .cible{
+    display:inline-block;
+    margin-top:10px;
+    background:rgba(255,255,255,.2);
+    padding:4px 14px;
+    border-radius:20px;
+    font-weight:700;
+    font-size:14px;
+  }
+  h2{
+    font-size:15px;
+    text-transform:uppercase;
+    letter-spacing:.6px;
+    color:var(--terre-fonce);
+    margin:22px 0 12px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  h2::before{content:"";width:22px;height:3px;background:var(--safran);border-radius:2px;}
+
+  /* Timeline */
+  .timeline{position:relative;padding-left:26px;}
+  .timeline::before{
+    content:"";position:absolute;left:8px;top:6px;bottom:6px;
+    width:2px;background:var(--creme2);
+  }
+  .step{position:relative;margin-bottom:14px;}
+  .step::before{
+    content:"";position:absolute;left:-22px;top:4px;
+    width:12px;height:12px;border-radius:50%;
+    background:var(--terre);border:2px solid var(--creme);
+  }
+  .step .h{
+    display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
+  }
+  .step .time{
+    font-weight:700;color:var(--terre);font-size:15px;
+    font-variant-numeric:tabular-nums;
+  }
+  .step .what{font-weight:600;font-size:14.5px;}
+  .step .det{font-size:13px;color:var(--gris);margin-top:2px;}
+  .step.final::before{background:var(--olive);width:14px;height:14px;left:-23px;}
+  .step.final .time{color:var(--olive);}
+
+  .card{
+    background:#fff;border-radius:14px;padding:14px 16px;
+    box-shadow:0 2px 8px rgba(58,44,34,.06);
+    margin-bottom:12px;
+  }
+  .card h3{font-size:14.5px;margin-bottom:8px;display:flex;gap:7px;align-items:center;}
+  ul{list-style:none;}
+  li{font-size:13.5px;padding:3px 0 3px 20px;position:relative;}
+  li::before{content:"›";position:absolute;left:4px;color:var(--terre);font-weight:700;}
+
+  .epices{
+    display:grid;grid-template-columns:1fr 1fr;gap:6px;
+  }
+  .epice{
+    background:var(--creme2);border-radius:9px;padding:7px 10px;
+    font-size:13px;font-weight:600;
+  }
+  .epice small{display:block;font-weight:400;color:var(--gris);font-size:11.5px;}
+
+  .rules{background:#fff8ec;border:1px solid var(--creme2);border-left:4px solid var(--safran);}
+  .rules li::before{content:"★";color:var(--safran);}
+
+  .warn{background:#fdeee6;border-left:4px solid var(--terre);}
+  .warn li::before{content:"!";color:var(--terre);font-weight:800;}
+
+  footer{text-align:center;font-size:11.5px;color:var(--gris);margin:20px 0 8px;}
+  .tag{
+    display:inline-block;background:var(--olive);color:#fff;
+    font-size:10.5px;padding:2px 9px;border-radius:12px;font-weight:700;
+    letter-spacing:.4px;margin-left:6px;vertical-align:middle;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="emoji">🍲</span>
+  <h1>Repas épicé du soir</h1>
+  <p>Légumes couscous · Riz pilaf · Haricots · Tofu doré</p>
+  <span class="cible">🎯 Prêt à 19h00</span>
+</header>
+
+<h2>Rétro-planning</h2>
+<div class="timeline">
+  <div class="step">
+    <div class="h"><span class="time">18h35</span><span class="what">Mise en place</span></div>
+    <div class="det">Mesurer les épices · écraser l'ail (2 gousses) · préparer l'étui Lékué (légumes surgelés + huile + épices + ail + 2 c.à.s d'eau). Presser le tofu.</div>
+  </div>
+  <div class="step">
+    <div class="h"><span class="time">18h40</span><span class="what">Riz pilaf</span> <span class="tag">le plus long</span></div>
+    <div class="det">Riz revenu 1 min à l'huile + ½ c.à.c cumin → eau bouillante (1,5:1), sel, couvercle, feu doux 12 min. Tient au chaud ensuite.</div>
+  </div>
+  <div class="step">
+    <div class="h"><span class="time">18h50</span><span class="what">Légumes au Lékué</span></div>
+    <div class="det">Micro-ondes 4 min → ouvrir, <b>remuer</b>, refermer → 4 min. Surgelés direct, pas de décongélation.</div>
+  </div>
+  <div class="step">
+    <div class="h"><span class="time">18h50</span><span class="what">Tofu doré (poêle)</span></div>
+    <div class="det">Cubes 2 cm, huile chaude, ne pas toucher 2-3 min/face, 8-10 min. Épices + ail en fin. Filet de soja hors du feu.</div>
+  </div>
+  <div class="step">
+    <div class="h"><span class="time">18h54</span><span class="what">Haricots princesses</span></div>
+    <div class="det">Poêle 6-8 min (7-8 si surgelés) · huile, sel, pointe d'ail.</div>
+  </div>
+  <div class="step">
+    <div class="h"><span class="time">18h58</span><span class="what">Assemblage</span></div>
+    <div class="det">Légumes hors Lékué (repos 2 min) + haricots · <b>filet de citron + coriandre/persil frais</b>.</div>
+  </div>
+  <div class="step final">
+    <div class="h"><span class="time">19h00</span><span class="what">À table 🍽️</span></div>
+  </div>
+</div>
+
+<h2>Épices des légumes</h2>
+<div class="card">
+  <div class="epices">
+    <div class="epice">Cumin<small>½ c.à.c</small></div>
+    <div class="epice">Coriandre moulue<small>½ c.à.c</small></div>
+    <div class="epice">Paprika<small>½ c.à.c</small></div>
+    <div class="epice">Cannelle<small>1 pincée</small></div>
+    <div class="epice">Gingembre<small>1 pincée</small></div>
+    <div class="epice">Ail<small>1 gousse écrasée</small></div>
+  </div>
+  <ul style="margin-top:10px">
+    <li><b>Raccourci :</b> 1 c.à.c de ras-el-hanout remplace tout le mélange.</li>
+    <li>+ 1 c.à.s huile d'olive, sel, poivre.</li>
+  </ul>
+</div>
+
+<h2>Les gestes qui comptent</h2>
+<div class="card rules">
+  <ul>
+    <li>Tout <b>surgelé direct</b> dans le Lékué — ne rien décongeler.</li>
+    <li><b>Pas d'eau au fond</b> (ou 2 c.à.s max) : les légumes font leur vapeur.</li>
+    <li><b>Remuer à mi-cuisson</b> + <b>repos 2 min</b> couvercle fermé → évite le point froid au centre.</li>
+    <li>Tofu : <b>presser 5-10 min</b> avant, sinon il bout au lieu de dorer.</li>
+    <li>Le <b>citron + herbe fraîche</b> à la fin réveille tout le plat.</li>
+  </ul>
+</div>
+
+<h2>À vérifier</h2>
+<div class="card warn">
+  <ul>
+    <li>Prendre du tofu <b>ferme / extra-ferme</b> (pas soyeux).</li>
+    <li>Tofu déjà fumé/mariné ? → sauter les épices, juste le dorer.</li>
+    <li>Carotte cuite = couteau qui entre sans résistance mais reste ferme.</li>
+    <li>Un seul étui Lékué : légumes dedans / haricots à la poêle.</li>
+  </ul>
+</div>
+
+<footer>Aide-mémoire cuisine · micro-ondes 800-900 W</footer>
+
+</body>
+</html>
